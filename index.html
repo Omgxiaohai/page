@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>胡海 - 前端开发工程师</title>
+    <style>
+        /* ========== Reset & Base ========== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg-primary: #fffdf7;
+            --bg-secondary: #faf6f0;
+            --bg-card: #ffffff;
+            --border: #f0e4d4;
+            --accent: #d64045;
+            --accent-dim: #b33035;
+            --accent-glow: rgba(214, 64, 69, 0.10);
+            --accent-yellow: #e9a23b;
+            --accent-yellow-light: #fdf0d5;
+            --text-primary: #2c2416;
+            --text-secondary: #6b5d4f;
+            --text-muted: #9b8e7f;
+            --green: #2d9d4f;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ========== Grid Background ========== */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(rgba(214, 64, 69, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(214, 64, 69, 0.025) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ========== Header / Nav ========== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 32px;
+            backdrop-filter: blur(16px) saturate(180%);
+            background: rgba(255, 253, 247, 0.80);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* ========== Layout ========== */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* ========== Hero ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: -200px;
+            right: -300px;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(233, 162, 59, 0.12), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content { max-width: 650px; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 100px;
+            background: var(--accent-yellow-light);
+            border: 1px solid rgba(233, 162, 59, 0.35);
+            font-size: 0.85rem;
+            color: var(--accent-dim);
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        .hero-badge .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--accent) 0%, #e05a3e 40%, var(--accent-yellow) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease-in-out infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 100px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #e05a3e);
+            color: #fff;
+            box-shadow: 0 4px 24px rgba(214, 64, 69, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 32px rgba(214, 64, 69, 0.40);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: rgba(214, 64, 69, 0.04);
+        }
+
+        /* ========== Section Title ========== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .section-line {
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-yellow), transparent);
+            margin: 16px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ========== About / Intro Cards ========== */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .intro-text p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+
+        .intro-text p:last-child { margin-bottom: 0; }
+
+        .intro-text strong { color: var(--text-primary); }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .info-card:hover {
+            border-color: rgba(214, 64, 69, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(214, 64, 69, 0.08);
+        }
+
+        .info-card .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .info-card .card-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -0.5px;
+        }
+
+        .info-card .card-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ========== Skills ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .skill-item:hover {
+            border-color: rgba(214, 64, 69, 0.25);
+            background: rgba(214, 64, 69, 0.02);
+            transform: translateY(-1px);
+        }
+
+        .skill-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+            box-shadow: 0 0 8px rgba(214, 64, 69, 0.3);
+        }
+
+        .skill-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .skill-level {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== Contact / QR Code ========== */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .contact-info { display: flex; flex-direction: column; gap: 20px; }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .contact-item:hover {
+            border-color: rgba(214, 64, 69, 0.25);
+            box-shadow: 0 4px 16px rgba(214, 64, 69, 0.06);
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background: rgba(214, 64, 69, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .contact-text .label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-text .value {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .contact-text .value a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .contact-text .value a:hover { text-decoration: underline; }
+
+        /* QR Code Card */
+        .qr-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .qr-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+            color: var(--text-primary);
+        }
+
+        .qr-card .qr-hint {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .qr-code-wrapper {
+            background: #fff;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            display: inline-block;
+            position: relative;
+        }
+
+        .qr-code-wrapper canvas,
+        .qr-code-wrapper img {
+            display: block;
+            width: 180px;
+            height: 180px;
+        }
+
+        .qr-code-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-yellow));
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* ========== Footer ========== */
+        .footer {
+            text-align: center;
+            padding: 32px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer span { color: var(--accent); }
+
+        /* ========== Glow Orbs ========== */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .orb-1 { width: 400px; height: 400px; background: rgba(233, 162, 59, 0.06); top: 300px; left: -200px; }
+        .orb-2 { width: 300px; height: 300px; background: rgba(214, 64, 69, 0.04); top: 1400px; right: -150px; }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+
+            .hero h1 { font-size: 2.2rem; }
+            .hero .tagline { font-size: 1rem; }
+
+            .intro-grid,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .info-cards { grid-template-columns: 1fr; }
+
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            section { padding: 60px 0; }
+            .section-title { font-size: 1.7rem; }
+        }
+
+        @media (max-width: 480px) {
+            .skills-grid { grid-template-columns: 1fr; }
+            .hero-actions { flex-direction: column; }
+            .btn { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== Header ========== -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-logo">&lt;huhai /&gt;</div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#skills">技术栈</a></li>
+                <li><a href="#contact">联系方式</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ========== Hero ========== -->
+    <section class="hero" id="home">
+        <div class="hero-glow"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="dot"></span> 开放合作机会
+                </div>
+                <h1>你好，我是<br><span class="highlight">胡海</span></h1>
+                <p class="tagline">
+                    资深前端开发工程师，专注构建高性能、优雅的 Web 体验。<br>
+                    热爱开源，追求极致的代码品质与用户体验。
+                </p>
+                <div class="hero-actions">
+                    <a href="#about" class="btn btn-primary">了解更多</a>
+                    <a href="#contact" class="btn btn-outline">联系我</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== About ========== -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">About</div>
+                <h2 class="section-title">关于我</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="intro-grid">
+                <div class="intro-text">
+                    <p>
+                        我是一名拥有 <strong>6 年</strong>经验的前端开发工程师，现居<strong>杭州</strong>。
+                        目前就职于某一线互联网公司，担任高级前端工程师。
+                    </p>
+                    <p>
+                        我热衷于将复杂的设计理念转化为<strong>流畅、可访问、高性能</strong>的用户界面。
+                        在组件化架构、工程化体系建设以及前端性能优化方面有深入研究和实践经验。
+                    </p>
+                    <p>
+                        工作之余，我喜欢撰写技术博客，参与开源社区贡献，保持对前沿技术的敏锐度。
+                        相信技术的力量可以让世界变得更好 ✨
+                    </p>
+                </div>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="card-icon">💼</div>
+                        <div class="card-value">6+</div>
+                        <div class="card-label">年工作经验</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-icon">🚀</div>
+                        <div class="card-value">30+</div>
+                        <div class="card-label">项目参与</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-icon">📝</div>
+                        <div class="card-value">50+</div>
+                        <div class="card-label">技术文章</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-icon">⭐</div>
+                        <div class="card-value">2.3k</div>
+                        <div class="card-label">GitHub Stars</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Skills ========== -->
+    <section id="skills" style="padding-top: 0;">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Tech Stack</div>
+                <h2 class="section-title">技术栈</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-dot"></div>
+                    <div>
+                        <div class="skill-name">React / Next.js</div>
+                        <div class="skill-level">精通</div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-dot"></div>
+                    <div>
+                        <div class="skill-name">Vue.js / Nuxt</div>
+                        <div class="skill-level">精通</div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-dot"></div>
+                    <div>
+                        <div class="skill-name">TypeScript</div>
+                        <div class="skill-level">精通</div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-dot"></div>
+                    <div>
+                        <div class="skill-name">Tailwind CSS</div>
+                        <div class="skill-level">熟练</div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-dot"></div>
+                    <div>
+                        <div class="skill-name">Node.js / Express</div>
+                        <div class="skill-level">熟练</div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-dot"></div>
+                    <div>
+                        <div class="skill-name">Webpack / Vite</div>
+                        <div class="skill-level">熟练</div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-dot"></div>
+                    <div>
+                        <div class="skill-name">Docker / CI/CD</div>
+                        <div class="skill-level">掌握</div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-dot"></div>
+                    <div>
+                        <div class="skill-name">Figma / 设计协作</div>
+                        <div class="skill-level">掌握</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Contact & QR Code ========== -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Get in Touch</div>
+                <h2 class="section-title">联系方式</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-text">
+                            <div class="label">手机号码</div>
+                            <div class="value"><a href="tel:15023334614">15023334614</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-text">
+                            <div class="label">电子邮箱</div>
+                            <div class="value"><a href="mailto:huhai@example.com">huhai@example.com</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🐙</div>
+                        <div class="contact-text">
+                            <div class="label">GitHub</div>
+                            <div class="value"><a href="https://github.com" target="_blank">github.com/huhai</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">💬</div>
+                        <div class="contact-text">
+                            <div class="label">微信</div>
+                            <div class="value">huhai_dev</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <div class="label">所在地</div>
+                            <div class="value">中国 · 杭州</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qr-card">
+                    <h3>📱 扫码添加微信</h3>
+                    <p class="qr-hint">打开微信扫一扫，快速联系我</p>
+                    <div class="qr-code-wrapper" id="qrcode-container">
+                        <div id="qrcode" style="width:180px;height:180px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Footer ========== -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 <span>胡海</span> · 用 <span>♥</span> 构建 · All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ========== QR Code Lib ========== -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js">
+    </script>
+
+    <!-- ========== Background Orbs ========== -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <script>
+        // Generate QR Code
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                new QRCode(document.getElementById('qrcode'), {
+                    text: 'https://weixin.qq.com/r/your-qr-link-here',
+                    width: 180,
+                    height: 180,
+                    colorDark: '#2c2416',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            } catch (e) {
+                // Fallback placeholder if CDN fails
+                var container = document.getElementById('qrcode');
+                var canvas = document.createElement('canvas');
+                canvas.width = 180;
+                canvas.height = 180;
+                var ctx = canvas.getContext('2d');
+
+                // Draw simplified QR-like pattern
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, 180, 180);
+
+                function drawQRModule(x, y, s) {
+                    ctx.fillStyle = '#2c2416';
+                    ctx.fillRect(x, y, s, s);
+                }
+
+                // Position marker squares (3 corners)
+                function drawMarker(ox, oy) {
+                    var sz = 6;
+                    for (var r = 0; r < 7; r++) {
+                        for (var c = 0; c < 7; c++) {
+                            if ((r < 1 || r > 5 || c < 1 || c > 5) ||
+                                (r >= 2 && r <= 4 && c >= 2 && c <= 4)) {
+                                drawQRModule(ox + c * sz, oy + r * sz, sz);
+                            }
+                        }
+                    }
+                }
+                drawMarker(8, 8);
+                drawMarker(120, 8);
+                drawMarker(8, 120);
+
+                // Random data modules for visual effect
+                for (var i = 0; i < 200; i++) {
+                    var rx = 42 + Math.floor(Math.random() * 96);
+                    var ry = 42 + Math.floor(Math.random() * 96);
+                    if (!(ry < 50 && rx < 50) && !(ry > 130 && rx < 50) && !(ry < 50 && rx > 130)) {
+                        drawQRModule(rx, ry, 3);
+                    }
+                }
+
+                container.innerHTML = '';
+                container.appendChild(canvas);
+            }
+        });
+    </script>
+</body>
+</html>
